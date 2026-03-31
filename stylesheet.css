@@ -1,0 +1,1165 @@
+:root {
+  --bg: #08111f;
+  --bg-soft: #0b1830;
+  --card: rgba(11, 24, 48, 0.62);
+  --text: #e8f3ff;
+  --muted: #9eb1ca;
+  --primary: #00eeff;
+  --primary-soft: rgba(0, 238, 255, 0.16);
+  --secondary: #7e5cff;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(0, 238, 255, 0.08), transparent 28%),
+    radial-gradient(circle at right center, rgba(126, 92, 255, 0.12), transparent 28%),
+    linear-gradient(180deg, #050b15 0%, #08111f 45%, #091425 100%);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 { top: -50px; left: -60px; background: rgba(0, 238, 255, 0.2); }
+.orb-2 { bottom: -70px; right: -50px; background: rgba(126, 92, 255, 0.22); }
+
+.cursor-glow {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,238,255,.14), transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: left .1s linear, top .1s linear, opacity .25s ease;
+  opacity: .9;
+}
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #050b15;
+  z-index: 1000;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+
+.site-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-core {
+  text-align: center;
+  position: relative;
+}
+
+.loader-ring {
+  width: 130px;
+  height: 130px;
+  border: 2px solid rgba(255,255,255,0.08);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+
+.loader-ring-delay {
+  width: 90px;
+  height: 90px;
+  border-top-color: var(--secondary);
+  animation-duration: .9s;
+  animation-direction: reverse;
+}
+
+.loader-logo {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--text);
+}
+
+.loader-core p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5, 11, 21, 0.68);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--text);
+}
+
+.menu-icon {
+  display: none;
+  font-size: 2rem;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.navbar a {
+  color: var(--muted);
+  font-size: .98rem;
+  transition: .25s ease;
+  position: relative;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: .25s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: var(--text);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+  width: 100%;
+}
+
+main {
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+}
+
+.home,
+.about,
+.services,
+.skills-section,
+.portfolio-section,
+.contact,
+.timeline-section,
+.brokers-section {
+  padding: 130px 0 40px;
+}
+
+.home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 1px solid rgba(0,238,255,.18);
+  background: rgba(0,238,255,.08);
+  color: #aaf9ff;
+  padding: .55rem .95rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  margin-bottom: 1rem;
+}
+
+.home-content h3 {
+  font-size: 1.6rem;
+  color: #cfe2ff;
+}
+
+.home-content h1 {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.05;
+  margin: .55rem 0;
+}
+
+.home-content p,
+.about-card p,
+.service-card p,
+.contact-text p,
+.project-body p,
+.timeline-card p,
+.broker-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.text {
+  color: var(--primary);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin: 1.8rem 0 1.5rem;
+}
+
+.btn-box,
+.send,
+.project-links a,
+.broker-card a,
+.read {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .95rem 1.35rem;
+  border-radius: 14px;
+  border: 1px solid rgba(0,238,255,.18);
+  background: linear-gradient(135deg, rgba(0,238,255,.18), rgba(126,92,255,.18));
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 10px 35px rgba(0, 238, 255, 0.12);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.btn-box:hover,
+.send:hover,
+.project-links a:hover,
+.broker-card a:hover,
+.read:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 42px rgba(0, 238, 255, 0.18);
+  border-color: rgba(0,238,255,.42);
+}
+
+.btn-outline {
+  background: rgba(255,255,255,.04);
+}
+
+.btn-ghost {
+  background: rgba(126,92,255,.12);
+}
+
+.home-sci {
+  display: flex;
+  gap: .8rem;
+  margin-bottom: 1.7rem;
+}
+
+.home-sci a,
+.contact-icons a,
+.top {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--primary);
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  transition: .25s ease;
+}
+
+.home-sci a:hover,
+.contact-icons a:hover,
+.top:hover {
+  color: white;
+  background: linear-gradient(135deg, rgba(0,238,255,.18), rgba(126,92,255,.2));
+  transform: translateY(-4px);
+}
+
+.stats-grid,
+.services-list,
+.portfolio-content,
+.quick-links,
+.brokers-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-card,
+.glass-card,
+.project-card,
+.mini-card,
+.broker-card {
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  padding: 1.2rem;
+}
+
+.stat-card h4 {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-shell {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 2.2rem;
+  border-radius: 36px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 55px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+
+.profile-shell::before {
+  content: "";
+  position: absolute;
+  inset: auto -50px -80px auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(126,92,255,.22);
+  filter: blur(18px);
+}
+
+.profile-ring {
+  position: absolute;
+  inset: 16px;
+  border-radius: 30px;
+  border: 1px dashed rgba(0,238,255,.22);
+}
+
+.profile-avatar {
+  width: 220px;
+  height: 220px;
+  margin: 18px auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, rgba(0,238,255,.4), rgba(126,92,255,.4), rgba(5,11,21,.9));
+  border: 6px solid rgba(255,255,255,.08);
+  box-shadow: 0 0 0 16px rgba(0,238,255,.06), 0 0 60px rgba(0,238,255,.18);
+}
+
+.profile-avatar span {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.profile-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.profile-badges span,
+.tag-row span,
+.project-tags span {
+  padding: .62rem .9rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  color: #dcedff;
+  font-size: .9rem;
+}
+
+.floating-card {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.section-title-wrap {
+  margin-bottom: 2rem;
+}
+
+.section-title-wrap.center {
+  text-align: center;
+}
+
+.section-title-wrap h2,
+.contact-text h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.section-title-wrap h2 span,
+.contact-text h2 span,
+.about-text h2 span {
+  color: var(--primary);
+}
+
+.about-grid,
+.skills-grid,
+.contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.about-card,
+.service-card,
+.contact-text,
+.contact-form,
+.timeline-card,
+.broker-card {
+  padding: 1.5rem;
+}
+
+.clean-list {
+  list-style: none;
+  margin: 1rem 0;
+  display: grid;
+  gap: .8rem;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: #d7e7fb;
+}
+
+.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .7rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.inline-link {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.services-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.service-card i {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.service-card h3,
+.project-body h3,
+.broker-card h3,
+.timeline-card h3,
+.heading1,
+.about-card h4 {
+  margin-bottom: .8rem;
+}
+
+.skill-bar { margin-bottom: 1rem; }
+
+.skill-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: .45rem;
+  color: #dfeeff;
+}
+
+.progress {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: var(--level);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 18px rgba(0,238,255,.35);
+  animation: growBar 1.8s ease both;
+}
+
+.radial-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.radial-card {
+  text-align: center;
+}
+
+.circle {
+  --fill: calc(var(--value) * 1%);
+  width: 130px;
+  height: 130px;
+  margin: 0 auto .8rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, #0b1830 77%, transparent 78% 100%),
+    conic-gradient(var(--primary) var(--fill), rgba(255,255,255,.08) 0);
+  box-shadow: inset 0 0 24px rgba(0,238,255,.08);
+}
+
+.circle span {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.portfolio-content,
+.brokers-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card {
+  overflow: hidden;
+}
+
+.project-visual {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.project-one {
+  background: linear-gradient(135deg, rgba(0,238,255,.35), rgba(126,92,255,.35)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80') center/cover;
+}
+.project-two {
+  background: linear-gradient(135deg, rgba(126,92,255,.35), rgba(0,238,255,.2)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80') center/cover;
+}
+.project-three {
+  background: linear-gradient(135deg, rgba(0,238,255,.28), rgba(126,92,255,.3)), url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80') center/cover;
+}
+
+.project-body {
+  padding: 1.4rem;
+}
+
+.project-tags,
+.project-links,
+.tag-row,
+.quick-links,
+.contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.contact {
+  align-items: start;
+}
+
+.mini-card {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  transition: .25s ease;
+}
+
+.mini-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,238,255,.28);
+}
+
+.mini-card i {
+  font-size: 1.45rem;
+  color: var(--primary);
+}
+
+.contact-form form {
+  display: grid;
+  gap: 1rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.08);
+  outline: none;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  transition: .25s ease;
+  resize: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(0,238,255,.4);
+  box-shadow: 0 0 0 4px rgba(0,238,255,.08);
+}
+
+.footer {
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+  padding: 20px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes growBar {
+  from { width: 0; }
+}
+
+@media (max-width: 1024px) {
+  .home,
+  .about-grid,
+  .skills-grid,
+  .contact,
+  .services-list,
+  .portfolio-content,
+  .brokers-grid,
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home {
+    padding-top: 150px;
+  }
+
+  .services-list,
+  .portfolio-content,
+  .brokers-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header { padding: 18px 5%; }
+  main, .footer { width: min(100% - 20px, 100%); }
+  .menu-icon { display: block; }
+  .navbar {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 5%;
+    width: min(260px, 90vw);
+    display: none;
+    flex-direction: column;
+    gap: .6rem;
+    padding: 1rem;
+    border-radius: 20px;
+    background: rgba(7, 14, 28, 0.94);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .navbar.active { display: flex; }
+  .home,
+  .about-grid,
+  .skills-grid,
+  .contact,
+  .services-list,
+  .portfolio-content,
+  .brokers-grid,
+  .stats-grid { grid-template-columns: 1fr; }
+  .profile-avatar { width: 180px; height: 180px; }
+  .footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+
+
+/* ===== TikTok Watermark Media Layer ===== */
+.hero-visual{
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+  align-items:center;
+}
+
+.tiktok-watermark{
+  width:min(100%, 380px);
+}
+
+.tiktok-watermark-inner{
+  position:relative;
+  padding:1.4rem;
+  overflow:hidden;
+}
+
+.tiktok-watermark-inner::before{
+  content:"";
+  position:absolute;
+  inset:-30% auto auto -10%;
+  width:160px;
+  height:160px;
+  background:radial-gradient(circle, rgba(0,238,255,.24), transparent 70%);
+  pointer-events:none;
+}
+
+.tiktok-watermark-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:1rem;
+  position:relative;
+  z-index:1;
+}
+
+.tiktok-mini-label{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  color:var(--text-color);
+  font-size:1.25rem;
+  letter-spacing:.04em;
+  opacity:.92;
+}
+
+.tiktok-mini-label i{
+  color:var(--main-color);
+  font-size:1.5rem;
+}
+
+.tiktok-open-list{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+  color:var(--text-color);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:transform .3s ease, border-color .3s ease, background .3s ease;
+}
+
+.tiktok-open-list:hover,
+.tiktok-watermark-stage:hover{
+  transform:translateY(-2px);
+}
+
+.tiktok-open-list:hover{border-color:rgba(0,238,255,.35);background:rgba(0,238,255,.08);}
+
+.tiktok-watermark-stage{
+  position:relative;
+  width:100%;
+  min-height:260px;
+  border:none;
+  padding:0;
+  border-radius:2.2rem;
+  overflow:hidden;
+  cursor:pointer;
+  background:rgba(255,255,255,.04);
+  isolation:isolate;
+}
+
+.tiktok-watermark-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(5,10,18,.12) 0%, rgba(5,10,18,.65) 100%);
+  z-index:2;
+}
+
+.tiktok-watermark-badge{
+  position:absolute;
+  top:1rem;
+  left:1rem;
+  z-index:3;
+  padding:.55rem 1rem;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  color:#fff;
+  font-size:1.15rem;
+  backdrop-filter:blur(8px);
+}
+
+.tiktok-watermark-play{
+  position:absolute;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff;
+  font-size:2.6rem;
+  z-index:3;
+  box-shadow:0 16px 40px rgba(0,0,0,.24);
+}
+
+.tiktok-watermark-image{
+  width:100%;
+  height:100%;
+  min-height:260px;
+  object-fit:cover;
+  display:block;
+  opacity:.46;
+  filter:saturate(1.06) contrast(1.04);
+  transform:scale(1.02);
+  transition:transform .45s ease, opacity .45s ease;
+}
+
+.tiktok-watermark-stage:hover .tiktok-watermark-image{
+  transform:scale(1.07);
+  opacity:.58;
+}
+
+.tiktok-watermark-strip{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:.8rem;
+  margin-top:1rem;
+  position:relative;
+  z-index:1;
+}
+
+.tiktok-strip-item{
+  position:relative;
+  border:none;
+  padding:0;
+  border-radius:1.4rem;
+  overflow:hidden;
+  aspect-ratio: 3 / 4;
+  cursor:pointer;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.tiktok-strip-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.66;
+  display:block;
+  transition:transform .35s ease, opacity .35s ease;
+}
+
+.tiktok-strip-item::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(9,17,31,.05), rgba(9,17,31,.68));
+}
+
+.tiktok-strip-item:hover img,
+.tiktok-strip-item.active img{
+  transform:scale(1.08);
+  opacity:.9;
+}
+
+.tiktok-strip-item.active{
+  border-color:rgba(0,238,255,.35);
+  box-shadow:0 12px 30px rgba(0,238,255,.12);
+}
+
+.tiktok-strip-icon{
+  position:absolute;
+  right:.8rem;
+  bottom:.8rem;
+  z-index:1;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:1.6rem;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.16);
+}
+
+.tiktok-media-modal{
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  background:rgba(3, 7, 15, .76);
+  backdrop-filter:blur(10px);
+}
+
+.tiktok-media-modal.active{display:flex;}
+
+.tiktok-media-dialog{
+  width:min(1120px, 100%);
+  padding:1.6rem;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0, 1.25fr) minmax(280px, .75fr);
+  gap:1.4rem;
+}
+
+.tiktok-media-shell,
+.tiktok-list-panel{
+  border-radius:2rem;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  min-height:200px;
+}
+
+.tiktok-media-shell{
+  padding:1rem;
+}
+
+.tiktok-media-frame,
+.tiktok-gallery-view{
+  width:100%;
+  height:100%;
+  min-height:460px;
+  border-radius:1.6rem;
+  overflow:hidden;
+  position:relative;
+  background:#050810;
+}
+
+.tiktok-media-frame iframe{
+  width:100%;
+  height:100%;
+  border:none;
+  display:block;
+}
+
+.is-hidden{display:none !important;}
+
+.tiktok-gallery-view img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  background:#050810;
+}
+
+.tiktok-gallery-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:2;
+}
+
+.tiktok-gallery-nav.prev{left:1rem;}
+.tiktok-gallery-nav.next{right:1rem;}
+
+.tiktok-gallery-dots{
+  position:absolute;
+  left:50%;
+  bottom:1rem;
+  transform:translateX(-50%);
+  display:flex;
+  gap:.5rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.tiktok-gallery-dots span{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:rgba(255,255,255,.28);
+}
+
+.tiktok-gallery-dots span.active{background:var(--main-color); box-shadow:0 0 0 4px rgba(0,238,255,.14);}
+
+.tiktok-list-panel{
+  padding:1.2rem;
+  overflow:auto;
+  max-height:min(76vh, 740px);
+}
+
+.tiktok-list-title h3{
+  font-size:2rem;
+  margin-bottom:.4rem;
+}
+
+.tiktok-list-title p{
+  font-size:1.25rem;
+  color:var(--muted-text, #b7bfd0);
+  margin-bottom:1.1rem;
+}
+
+.tiktok-list-grid{
+  display:grid;
+  gap:.9rem;
+}
+
+.tiktok-list-item{
+  display:grid;
+  grid-template-columns:92px minmax(0, 1fr);
+  gap:.9rem;
+  align-items:center;
+  padding:.8rem;
+  border-radius:1.5rem;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);
+  cursor:pointer;
+  transition:transform .3s ease, border-color .3s ease;
+}
+
+.tiktok-list-item:hover{transform:translateY(-2px);border-color:rgba(0,238,255,.25);}
+
+.tiktok-list-item img{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:1rem;
+}
+
+.tiktok-list-copy h4{
+  font-size:1.45rem;
+  color:#fff;
+  margin-bottom:.3rem;
+}
+
+.tiktok-list-copy p{
+  font-size:1.12rem;
+  color:#b8c4d8;
+  line-height:1.5;
+}
+
+.tiktok-list-copy span{
+  display:inline-flex;
+  margin-top:.45rem;
+  font-size:1.05rem;
+  color:var(--main-color);
+}
+
+.tiktok-media-close{
+  position:absolute;
+  top:12px;
+  right:14px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  font-size:2rem;
+  cursor:pointer;
+  z-index:5;
+}
+
+@media (max-width: 991px){
+  .tiktok-media-dialog{grid-template-columns:1fr; max-height:90vh; overflow:auto;}
+  .tiktok-media-frame,
+  .tiktok-gallery-view{min-height:360px;}
+}
+
+@media (max-width: 768px){
+  .tiktok-watermark{width:100%;}
+  .tiktok-watermark-strip{grid-template-columns:repeat(4, minmax(72px, 1fr)); overflow:auto; padding-bottom:.25rem;}
+  .tiktok-watermark-stage,
+  .tiktok-watermark-image{min-height:220px;}
+  .tiktok-media-modal{padding:1rem;}
+  .tiktok-media-dialog{padding:1rem;}
+  .tiktok-list-item{grid-template-columns:76px minmax(0,1fr);}
+}
